@@ -55,6 +55,11 @@ Point Reyes Sound recasts electronic structure as **continuous kinetic transport
 * **[`point-reyes-sound/qbeck-static-correlation-data`](https://github.com/point-reyes-sound/qbeck-static-correlation-data)** — 300-AO molecular static-correlation archive &amp; offline/API verifier for `arXiv:2611.17245`.
 * **[`point-reyes-sound/p1_qbescf`](https://github.com/point-reyes-sound/p1_qbescf)** — Foundational benchmark &amp; figure-reproduction suite for *J. Chem. Phys.* (2026) / `arXiv:2608.14979`.
 
+### Engineering Application Notes
+* **[&alpha;-SiO<sub>2</sub> Gate-Oxide Oxygen Vacancy `.LUT` Compact Models](https://www.pointreyessound.com/notes/sio2-oxygen-vacancy-sentaurus-lut)** — Eliminating `+3.98 eV` single-determinant DFT barrier spikes across strained `Si–Si` dimer coordinates (`2.20–3.80 Å`, `27.1 ms`/point) for Synopsys Sentaurus TCAD.
+* **[Parameter-Free Antiferromagnetic Rock-Salt NiO (`U = 0`)](https://www.pointreyessound.com/notes/nio-antiferromagnetic-gap-zero-hubbard-u)** — Recovering `1.87 μ_B` local Ni magnetic moments (exp. `1.90 μ_B`) and insulating charge-transfer gaps without empirical Hubbard `+U` tuning.
+* **[Diamond Neutral Vacancy (`V_C⁰`) Spin-Defect Multiplets](https://www.pointreyessound.com/notes/diamond-neutral-vacancy-spin-defect)** — Preserving threefold $T_d\ t_2^2$ open-shell degeneracy and spin-pure multiplet ordering in periodic diamond supercells (`< 5.6 GB` RAM).
+
 ---
 
 ## BibTeX Citations
