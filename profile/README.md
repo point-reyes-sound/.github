@@ -6,16 +6,17 @@
 
 # POINT REYES SOUND
 
-### Continuous Phase-Space Kinetics for Strongly Correlated Electrons
+### Best-in-Class Quantum Boltzmann Solvers for Molecules &amp; Materials
 
-[![Preprint: arXiv:2608.14979](https://img.shields.io/badge/Preprint-arXiv%3A2608.14979-B31B1B.svg?style=flat-square)](https://arxiv.org/abs/2608.14979)
-[![Platform: pointreyessound.com](https://img.shields.io/badge/Platform-pointreyessound.com-0284c7.svg?style=flat-square)](https://pointreyessound.com)
-[![Interactive Engine: 3D Simulator](https://img.shields.io/badge/Interactive-Quantum%20Gas%203D-0d9488.svg?style=flat-square)](https://pointreyessound.com/interactive)
-[![Open Data: p1_qbescf](https://img.shields.io/badge/Data%20Suite-CC%20BY%204.0-334155.svg?style=flat-square)](https://github.com/point-reyes-sound/p1_qbescf)
+[![J. Chem. Phys. Accepted: QBE-SCF](https://img.shields.io/badge/J.%20Chem.%20Phys.%20(Accepted)-arXiv%3A2608.14979-10b981.svg?style=flat-square)](https://arxiv.org/abs/2608.14979)
+[![Q-BECK: arXiv:2611.17245](https://img.shields.io/badge/Q--BECK%20(Molecules)-arXiv%3A2611.17245-B31B1B.svg?style=flat-square)](https://arxiv.org/abs/2611.17245)
+[![k-Q-BECK: arXiv:2612.03652](https://img.shields.io/badge/k--Q--BECK%20(Solids)-arXiv%3A2612.03652-B31B1B.svg?style=flat-square)](https://arxiv.org/abs/2612.03652)
+[![Gate-Oxide TCAD Demo](https://img.shields.io/badge/Live%20Workstation-pointreyessound.com%2Fdemo-2563eb.svg?style=flat-square)](https://www.pointreyessound.com/demo)
+[![Phase-Space Cinema](https://img.shields.io/badge/Cinema%20%26%20Film-pointreyessound.com%2Fpreview-0d9488.svg?style=flat-square)](https://www.pointreyessound.com/preview)
 
 ---
 
-### [📄 Research Preprint](https://arxiv.org/abs/2608.14979) • [🔬 3D Quantum Gas Simulator](https://pointreyessound.com/interactive) • [📊 Open Numerical Benchmarks](https://github.com/point-reyes-sound/p1_qbescf) • [🌐 Company Platform](https://pointreyessound.com)
+### [⚡ Gate-Oxide TCAD Demo](https://www.pointreyessound.com/demo) • [🎬 Narrated Film &amp; Phase-Space Cinema](https://www.pointreyessound.com/preview) • [🌐 Company Platform](https://www.pointreyessound.com) • [👤 Founder Dossier](https://rchakraborty.dev)
 
 ---
 
@@ -23,78 +24,68 @@
 
 ## Overview
 
-**Point Reyes Sound, Inc.** is a theoretical research pod and deep-tech software laboratory developing non-equilibrium phase-space kinetic transport methods for quantum chemistry, materials discovery, and electronic structure.
+**Point Reyes Sound, Inc.** develops deterministic $\mathcal{O}(N^3)$ **Quantum Boltzmann Equation** solvers (`QBE-SCF`, `Q-BECK`, `k-Q-BECK`) for strongly correlated molecules, periodic crystalline solids, wide-bandgap semiconductor spin defects, correlated transition-metal oxides, and automated Synopsys Sentaurus TCAD trap-table generation.
 
-In strongly correlated systems—such as transition metal catalytic complexes, singlet fission materials, and battery electrode interfaces—conventional electronic structure methods stall:
-1. **Mean-Field Solvers (HF, standard DFT)** suffer catastrophic variational collapse, unphysical Coulson-Fischer symmetry breaking, and divergence at conical intersections.
-2. **Multireference Methods (CASSCF, CASPT2, FCI, DMRG)** require active-space selection that scales factorially $\mathcal{O}(N!)$ or exponentially $\mathcal{O}(e^N)$, restricting rigorous quantum simulations to small molecular fragments.
+In strongly correlated molecules and materials—such as gate-oxide oxygen vacancies ($\alpha\text{-SiO}_2$), diamond spin defects ($V_{\text{C}}^0$), antiferromagnetic Mott/charge-transfer oxides ($\text{NiO}$), and multi-bond dissociations—conventional electronic structure methods hit two walls:
+1. **Single-Reference Mean-Field Solvers (HF, standard DFT)** suffer derivative cusps, unphysical symmetry breaking, and severe band/moment errors without empirical Hubbard-$U$ tuning.
+2. **Multireference Active-Space Methods (CASSCF, DMRG, FCI)** scale factorially or exponentially $\mathcal{O}(e^N)$ and require manual active-space orbital selection.
 
-Point Reyes Sound solves this bottleneck through **Quantum Boltzmann Equation Self-Consistent Field (QBE-SCF)** theory: propagating the one-electron reduced density matrix ($\gamma$) in continuous phase space via non-equilibrium Bhatnagar-Gross-Krook (BGK) collision relaxation, achieving **deterministic $\mathcal{O}(N^3)$ polynomial scaling** while rigorously preserving state symmetry and regularizing topological singularities.
-
----
-
-## Method & System Profile
-
-| Specification | Conventional Electronic Structure (HF / CASSCF / DMRG) | Point Reyes Sound (QBE-SCF / Q-BOLTZ) |
-| :--- | :--- | :--- |
-| **Mathematical Formulation** | Static iterative diagonalization of non-linear Fock operator ($F C = S C \epsilon$). | Time-dependent propagation of the 1-RDM via the Quantum Boltzmann Equation with BGK collision relaxation. |
-| **Computational Complexity** | Polynomial $\mathcal{O}(N^3)$ for single-reference (broken symmetry); Factorial $\mathcal{O}(N!)$ for multireference active spaces. | **Rigorous polynomial $\mathcal{O}(N^3)$** throughout bond breaking, conical intersections, and transition states. |
-| **Symmetry Preservation** | Forces artificial symmetry breaking (spin contamination) to reach correct dissociation energies. | **Preserves total spin and spatial symmetry**; maintains pure quantum states throughout reaction coordinates. |
-| **Singularity Handling** | Fock operator diverges or becomes ill-conditioned near non-adiabatic seams and degeneracies. | **Entropic regularization** via Von Neumann entropy maximization smoothly bridges topological singularities. |
-| **Phase-Space Diagnostic** | Pure coordinate-space orbitals $\psi_i(\mathbf{r})$ with obscure momentum correlation. | **Direct continuous Wigner tomography** $W(z, p_z; R)$, visualizing delocalization and non-equilibrium electron transport. |
+Point Reyes Sound recasts electronic structure as **continuous kinetic transport of the one-electron reduced density matrix (1-RDM) in Wigner phase space** with autonomous BBGKY cumulant-kernel closures—recovering strong static correlation in **deterministic $\mathcal{O}(N^3)$ / $\mathcal{O}(N_k N^3)$ scaling** with zero fitted Hubbard-$U$ parameters and zero manual active spaces.
 
 ---
 
-## The QBE-SCF Governing Equation
+## Validated Solver Stack &amp; Publications
 
-The core continuous phase-space transport engine evolves the one-electron reduced density matrix $\gamma(t)$ according to:
-
-$$\frac{\partial \gamma}{\partial t} + \frac{i}{\hbar}[F(\gamma), \gamma] = -\frac{1}{\tau}\left(\gamma - \gamma^{(0)}[S_{\text{vN}}]\right)$$
-
-* Where $F(\gamma)$ is the self-consistent Fockian constructed from the instantaneous one-particle density matrix.
-* $\gamma^{(0)}[S_{\text{vN}}]$ is the target reference state obtained by maximizing the Von Neumann configuration entropy $S_{\text{vN}} = -\text{Tr}(\gamma \ln \gamma)$ subject to particle-number and trace constraints.
-* $\tau$ is the characteristic kinetic relaxation time governing the non-equilibrium dissipative flow toward physical equilibrium.
+| Solver &amp; Publication | Domain &amp; Scaling | Key Validated Results | Open Benchmark Suite |
+| :--- | :--- | :--- | :--- |
+| **`k-Q-BECK`**<br>[arXiv:2612.03652](https://arxiv.org/abs/2612.03652) *(Dec 2026)* | **Crystalline Solids &amp; Defects**<br>$\mathcal{O}(N_k N^3)$ · Out-of-core RSGDF (`< 6 GB` RSS) | **1.87 $\mu_{\text{B}}$** local Ni moment in AFM-II $\text{NiO}$ (exp. $1.90\ \mu_{\text{B}}$) with **zero Hubbard $U$**; exact $T_d$ degeneracy in diamond $V_{\text{C}}^0$; Dirac-cone localization in graphene across 140 periodic runs. | [`kqbe-solid-state-data`](https://github.com/point-reyes-sound/kqbe-solid-state-data)<br>[Zenodo `24746910`](https://doi.org/10.5281/zenodo.24746910) |
+| **`Q-BECK`**<br>[arXiv:2611.17245](https://arxiv.org/abs/2611.17245) *(Nov 2026)*<br>*Under review, J. Chem. Theory Comput.* | **Strongly Correlated Molecules**<br>Empirical $\mathcal{O}(N^{2.98})$ · `< 29 MB` at 300 AOs | Parameter-free cumulant-kernel closure across 36 systems up to $N_{\text{AO}} = 300$: $\text{N}_2$ triple-bond cleavage, *o/m/p*-benzyne diradicals, $\text{H}_4$ Mott transition, and `MR-MGN-BE17` without $\mathcal{O}(N^4)$ 2-RDM storage. | [`qbeck-static-correlation-data`](https://github.com/point-reyes-sound/qbeck-static-correlation-data)<br>[Zenodo `24149207`](https://doi.org/10.5281/zenodo.24149207) |
+| **`QBE-SCF`**<br>[arXiv:2608.14979](https://arxiv.org/abs/2608.14979)<br>***Accepted, The Journal of Chemical Physics (2026)***<br>*Special Collection on Emerging Investigators* | **Foundational Kinetic Transport**<br>Deterministic $\mathcal{O}(N^3)$ · Smooth $C^1$ PES | Bhatnagar–Gross–Krook (BGK) 1-RDM relaxation regularizing Coulson–Fischer cusps, $\text{BeH}_2$ conical intersections, $\text{H}_4$ automerization Berry loops, and collinear $\text{H}_3$ stretch. | [`p1_qbescf`](https://github.com/point-reyes-sound/p1_qbescf)<br>[Zenodo `21940451`](https://doi.org/10.5281/zenodo.21940451) |
 
 ---
 
-## Core Repositories & Data Suites
+## Open Verification &amp; Interactive Workstations
 
 > [!IMPORTANT]
-> **Proprietary Technology & IP Notice**: Point Reyes Sound's core Q-BOLTZ™ and QBE-SCF continuous phase-space kinetic transport solver engine, high-performance backends, and proprietary algorithms are closed-source commercial IP. Public repositories host open-access reproduction datasets, potential energy surfaces, and demonstration interfaces to support scientific transparency without exposing solver internals.
+> **Proprietary Technology &amp; Statutory Patent Notice**: Point Reyes Sound's compiled Quantum Boltzmann solver kernels (`QBE-SCF`, `Q-BECK`, `Q-BESC`, `k-Q-BECK`, `k-Q-BESC`) and automated TCAD trap-table pipelines are proprietary commercial IP protected by U.S. Provisional Patent Application No. `64/033,274` and Indian Convention Patent Applications `202634135090` and `202634144024`. Public repositories provide SHA-256-verified macroscopic observable archives, standalone PySCF verification scripts, and authenticated non-invertible reviewer API clients.
 
-
-* ### [`point-reyes-sound/point-reyes-sound`](https://github.com/point-reyes-sound/point-reyes-sound)
-  *The Core Research Platform & 3D Interactive Reaction Chamber*
-  * High-performance React + Three.js + WebGL interactive 3D simulation of molecular dissociation and non-equilibrium transport.
-  * Real-time phase-locked acoustic sonification engine mapping molecular vibrational-kinetic states to harmonic audio.
-  * Deployed live at [pointreyessound.com](https://pointreyessound.com).
-
-* ### [`point-reyes-sound/p1_qbescf`](https://github.com/point-reyes-sound/p1_qbescf)
-  *Open Numerical Data Suite & Validation Benchmarks for arXiv:2608.14979*
-  * Raw potential energy curves, dissociation trajectories, and natural orbital occupancy data:
-    * $\text{H}_2$ Coulson-Fischer dissociation curve without unphysical spin symmetry breaking.
-    * $\text{H}_3$ $D_{3h}$ symmetric stretch and natural orbital configuration entropy.
-    * $\text{H}_4$ rectangular scan and non-adiabatic Berry phase loops.
-    * $\text{BeH}_2$ conical intersection entropic regularization profiles.
-  * Released under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+* **[Gate-Oxide Defect &amp; TCAD Workstation (`pointreyessound.com/demo`)](https://www.pointreyessound.com/demo)** — Live interactive $\alpha\text{-SiO}_2$ oxygen-vacancy defect solver, $\text{N}_2$ triple-bond stress test, REST API evaluation, and one-click Synopsys Sentaurus `.LUT` trap-table export.
+* **[Narrated Platform Film &amp; 3D Phase-Space Cinema (`pointreyessound.com/preview`)](https://www.pointreyessound.com/preview)** — `1080p` narrated technical walkthrough plus real-time 3D WebGL2 Wigner phase-space trajectories across Graphene, Diamond $V_{\text{C}}^0$, AFM-II $\text{NiO}$, Carbon $\to$ Diamond, $\alpha\text{-SiO}_2$, and $\text{N}_2$.
+* **[`point-reyes-sound/kqbe-solid-state-data`](https://github.com/point-reyes-sound/kqbe-solid-state-data)** — Periodic solid-state observable archive &amp; two-tier verifier for `arXiv:2612.03652`.
+* **[`point-reyes-sound/qbeck-static-correlation-data`](https://github.com/point-reyes-sound/qbeck-static-correlation-data)** — 300-AO molecular static-correlation archive &amp; offline/API verifier for `arXiv:2611.17245`.
+* **[`point-reyes-sound/p1_qbescf`](https://github.com/point-reyes-sound/p1_qbescf)** — Foundational benchmark &amp; figure-reproduction suite for *J. Chem. Phys.* (2026) / `arXiv:2608.14979`.
 
 ---
 
-## Scientific Publications & Preprints
-
-If you utilize Point Reyes Sound kinetic solvers, Wigner distributions, or benchmark datasets in academic or industrial research, please cite:
+## BibTeX Citations
 
 ```bibtex
 @article{chakraborty2026qbescf,
-  title={Quantum Boltzmann Equation Self-Consistent-Field for the Entropic Regularization of Mean-Field Singularities},
-  author={Chakraborty, Romit},
-  journal={arXiv preprint arXiv:2608.14979},
-  year={2026},
-  eprint={2608.14979},
-  archivePrefix={arXiv},
-  primaryClass={physics.chem-ph},
-  doi={10.48550/arXiv.2608.14979},
-  url={https://arxiv.org/abs/2608.14979}
+  title   = {Quantum Boltzmann Equation Self-Consistent-Field for the Entropic Regularization of Mean-Field Singularities},
+  author  = {Chakraborty, Romit},
+  journal = {The Journal of Chemical Physics},
+  year    = {2026},
+  note    = {Accepted, Special Collection on Emerging Investigators; arXiv:2608.14979},
+  doi     = {10.48550/arXiv.2608.14979},
+  url     = {https://arxiv.org/abs/2608.14979}
+}
+
+@article{chakraborty2026qbeck,
+  title   = {Quantum Boltzmann Equation for Static Correlation with Cumulant Kernel Closure},
+  author  = {Chakraborty, Romit},
+  journal = {arXiv preprint arXiv:2611.17245},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2611.17245},
+  url     = {https://arxiv.org/abs/2611.17245}
+}
+
+@article{chakraborty2026kqbeck,
+  title   = {Quantum Boltzmann Equation for Static Correlation in Crystalline Solids},
+  author  = {Chakraborty, Romit},
+  journal = {arXiv preprint arXiv:2612.03652},
+  year    = {2026},
+  doi     = {10.48550/arXiv.2612.03652},
+  url     = {https://arxiv.org/abs/2612.03652}
 }
 ```
 
@@ -103,7 +94,7 @@ If you utilize Point Reyes Sound kinetic solvers, Wigner distributions, or bench
 <div align="center">
 
 **Point Reyes Sound, Inc.**  
-Point Reyes Station, CA &amp; Berkeley, CA  
-Inquiries, Enterprise Pilots &amp; Research Partnerships: [directors@pointreyessound.com](mailto:directors@pointreyessound.com) • [pointreyessound.com](https://pointreyessound.com)
+San Francisco, CA  
+Enterprise TCAD Pilots, Licensing &amp; Research Inquiries: [romit@pointreyessound.com](mailto:romit@pointreyessound.com) • [directors@pointreyessound.com](mailto:directors@pointreyessound.com) • [pointreyessound.com](https://www.pointreyessound.com)
 
 </div>
