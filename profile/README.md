@@ -16,7 +16,7 @@
 
 ---
 
-### [⚡ Gate-Oxide TCAD Demo](https://www.pointreyessound.com/demo) • [🎬 Narrated Film &amp; Phase-Space Cinema](https://www.pointreyessound.com/preview) • [🌐 Company Platform](https://www.pointreyessound.com) • [👤 Founder Dossier](https://rchakraborty.dev)
+### [Gate-Oxide TCAD Demo](https://www.pointreyessound.com/demo) · [Narrated Film &amp; Phase-Space Cinema](https://www.pointreyessound.com/preview) · [Company Platform](https://www.pointreyessound.com) · [Founder Dossier](https://www.rchakraborty.dev)
 
 ---
 
